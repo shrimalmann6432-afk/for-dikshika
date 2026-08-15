@@ -1,0 +1,463 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0b0b;
+    color: #f5f1ea;
+    font-family: "DM Sans", sans-serif;
+    overflow: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background:
+        radial-gradient(circle at 50% 45%, #1b1b1b 0%, #0b0b0b 55%);
+}
+
+.content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    animation: fadeUp 1.5s ease forwards;
+}
+
+.small-text {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(48px, 9vw, 92px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: 0.6;
+    margin-bottom: 42px;
+}
+
+button {
+    background: transparent;
+    color: #f5f1ea;
+    border: 1px solid rgba(245, 241, 234, 0.3);
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.35s ease;
+}
+
+button span {
+    margin-left: 8px;
+    transition: 0.35s ease;
+}
+
+button:hover {
+    background: #f5f1ea;
+    color: #0b0b0b;
+    transform: translateY(-3px);
+}
+
+button:hover span {
+    margin-left: 14px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 52px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .small-text {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+}
+/* SECOND SCREEN */
+
+.second {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 50% 45%, #1b1b1b 0%, #0b0b0b 60%);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s;
+}
+
+.second-content {
+    text-align: center;
+    padding: 25px;
+}
+
+.second h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: clamp(38px, 7vw, 72px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 45px;
+}
+
+/* When second screen opens */
+
+.second.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Hide first screen */
+
+.hero.hide {
+    opacity: 0;
+    transform: translateY(-40px);
+    transition: 1s ease;
+    pointer-events: none;
+}
+/* THIRD SCREEN */
+
+.third {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #0b0b0b;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(40px);
+
+    transition: 1s ease;
+    overflow-y: auto;
+}
+
+.third.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.third-content {
+    width: min(900px, 90%);
+    text-align: center;
+    padding: 60px 0;
+}
+
+.third h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: clamp(42px, 7vw, 70px);
+    line-height: 1.1;
+    margin-bottom: 45px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.card {
+    min-height: 230px;
+    padding: 25px;
+
+    border: 1px solid rgba(245, 241, 234, 0.15);
+    border-radius: 18px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(245, 241, 234, 0.4);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.card span {
+    font-size: 11px;
+    opacity: 0.4;
+}
+
+.card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-top: 55px;
+}
+
+.card p {
+    font-size: 12px;
+    opacity: 0.4;
+    margin-top: 12px;
+}
+
+/* Revealed card */
+
+.card.revealed {
+    border-color: rgba(245, 241, 234, 0.5);
+}
+
+.card.revealed p {
+    opacity: 0.75;
+    line-height: 1.7;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 170px;
+    }
+
+    .card h3 {
+        margin-top: 25px;
+    }
+}
+/* FOURTH SCREEN */
+
+.question {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #191919 0%,
+            #0b0b0b 65%
+        );
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.96);
+
+    transition: 1s ease;
+}
+
+.question.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.question-content {
+    text-align: center;
+    padding: 25px;
+}
+
+.question h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(45px, 8vw, 82px);
+    font-weight: 400;
+    line-height: 1.1;
+
+    margin-bottom: 50px;
+}
+
+.question-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.question-buttons button {
+    min-width: 150px;
+}
+
+#maybeBtn {
+    opacity: 0.55;
+}
+
+@media (max-width: 600px) {
+
+    .question-buttons {
+        flex-direction: column;
+    }
+
+    .question-buttons button {
+        width: 190px;
+    }
+}
+/* ================================
+   FIFTH SCREEN
+================================ */
+
+.reveal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #191919 0%,
+            #0b0b0b 65%
+        );
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.96);
+
+    transition: 1s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.reveal-content {
+    text-align: center;
+    padding: 25px;
+}
+
+.reveal h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 8vw, 80px);
+    font-weight: 400;
+
+    min-height: 90px;
+
+    margin-bottom: 25px;
+}
+
+.reveal-subtext {
+    max-width: 450px;
+
+    margin: 0 auto 40px;
+
+    line-height: 1.8;
+    opacity: 0.55;
+}
+
+
+/* ================================
+   FINAL SCREEN
+================================ */
+
+.final {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #202020 0%,
+            #080808 70%
+        );
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+
+    transition: 1.5s ease;
+}
+
+.final.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.final-content {
+    text-align: center;
+    padding: 25px;
+}
+
+.final h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 10vw, 105px);
+    font-weight: 400;
+
+    margin: 20px 0;
+
+    animation: finalFloat 3s ease-in-out infinite;
+}
+
+.final p:last-child {
+    opacity: 0.5;
+    font-size: 14px;
+}
+
+@keyframes finalFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
